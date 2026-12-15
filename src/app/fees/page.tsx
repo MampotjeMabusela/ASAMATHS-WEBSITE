@@ -30,7 +30,7 @@ import { SCHOOL_INFO } from "@/lib/constants"
 import { getCurrentCalendarYear } from "@/lib/dates"
 import { PageBanner } from "@/components/shared/page-banner"
 import { STUDENT_PHOTO_BLUR_DATA_URL } from "@/lib/student-photo-blur"
-import { CAMPUS_PHOTOS, photoSrc } from "@/lib/student-photos"
+import { CAMPUS_PHOTOS, PAGE_HERO_PHOTOS, photoSrc } from "@/lib/student-photos"
 
 export async function generateMetadata(): Promise<Metadata> {
   const year = getCurrentCalendarYear()
@@ -129,13 +129,13 @@ export default function FeesPage() {
 
           <FadeIn delay={0.03}>
             <PageBanner
-              src={CAMPUS_PHOTOS.adminOffice}
-              alt={`School administration office at ${SCHOOL_INFO.shortName} supporting fee enquiries`}
+              src={PAGE_HERO_PHOTOS.fees}
+              alt={`Learners in class at ${SCHOOL_INFO.shortName}`}
               headline="Clear fees, fair options — invest in your child's year with confidence"
               subline={`Questions about deposits, payment plans, or banking references? Our office team is ready to help.`}
               badge="Fees & finance"
               variant="compact"
-              objectPosition="center 35%"
+              objectPosition="center 40%"
               className="mb-8"
             />
           </FadeIn>

@@ -16,11 +16,13 @@ import { ApplicationPdfDownload } from "@/components/admissions/application-pdf-
 import { ApplicationForm } from "@/components/forms/application-form"
 import { FadeIn } from "@/components/shared/fade-in"
 import { PageIntro } from "@/components/shared/page-intro"
+import { PageBanner } from "@/components/shared/page-banner"
 import { AtAGlanceStrip } from "@/components/shared/at-a-glance-strip"
 import { StickyMobileCta } from "@/components/shared/sticky-mobile-cta"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { SCHOOL_INFO } from "@/lib/constants"
+import { PAGE_HERO_PHOTOS } from "@/lib/student-photos"
 import { isWeb3FormsBrowserSubmitReady } from "@/lib/web3forms"
 
 export const metadata: Metadata = {
@@ -98,6 +100,20 @@ export default function AdmissionsPage() {
             subtitle="Your child's journey to quality education begins here"
             breadcrumbs={[{ label: "Admissions" }]}
           />
+
+          <FadeIn delay={0.03}>
+            <PageBanner
+              src={PAGE_HERO_PHOTOS.admissions}
+              alt={`Foundation classroom learners at ${SCHOOL_INFO.shortName}`}
+              headline="Apply online and start your child's journey with us"
+              subline="Complete the form below, or download a printable application for the school office."
+              badge="Enrolment"
+              variant="hero"
+              objectPosition="center 40%"
+              className="mb-8"
+              priority
+            />
+          </FadeIn>
 
           <FadeIn delay={0.04}>
             <AtAGlanceStrip />

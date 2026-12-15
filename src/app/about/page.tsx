@@ -9,7 +9,7 @@ import { CTABanner } from "@/components/sections/cta-banner"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { SCHOOL_INFO } from "@/lib/constants"
-import { CAMPUS_PHOTOS } from "@/lib/student-photos"
+import { CAMPUS_PHOTOS, PAGE_HERO_PHOTOS } from "@/lib/student-photos"
 import { GoogleMap } from "@/components/shared/google-map"
 
 export const metadata: Metadata = {
@@ -43,13 +43,13 @@ export default function AboutPage() {
 
           <FadeIn delay={0.04}>
             <PageBanner
-              src={CAMPUS_PHOTOS.building}
-              alt={`Brick campus buildings and courtyard at ${SCHOOL_INFO.shortName}, ${SCHOOL_INFO.suburb}`}
+              src={PAGE_HERO_PHOTOS.about}
+              alt={`Learners in school uniform on campus stairs at ${SCHOOL_INFO.shortName}, ${SCHOOL_INFO.suburb}`}
               headline="A campus built for learning, belonging, and growth"
               subline={`Independent combined education in the heart of ${SCHOOL_INFO.suburb}, ${SCHOOL_INFO.city}.`}
               badge="Our campus"
               variant="hero"
-              objectPosition="center 45%"
+              objectPosition="center 35%"
               className="mb-8"
               priority
             />

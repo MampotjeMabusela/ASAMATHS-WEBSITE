@@ -4,7 +4,9 @@ import Link from "next/link"
 import { ArrowRight, Calendar, Info, Music2 } from "lucide-react"
 import { FadeIn } from "@/components/shared/fade-in"
 import { PageIntro } from "@/components/shared/page-intro"
+import { PageBanner } from "@/components/shared/page-banner"
 import { CTABanner } from "@/components/sections/cta-banner"
+import { PAGE_HERO_PHOTOS } from "@/lib/student-photos"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -35,6 +37,19 @@ export default function CulturePage() {
               title="Culture"
               subtitle={`Heritage, creativity, and community at ${SCHOOL_INFO.shortName}`}
               breadcrumbs={[{ label: "Culture" }]}
+            />
+          </FadeIn>
+
+          <FadeIn delay={0.04}>
+            <PageBanner
+              src={PAGE_HERO_PHOTOS.culture}
+              alt={`Proud learners in school uniform at ${SCHOOL_INFO.shortName}`}
+              headline="Heritage, creativity, and community"
+              subline="Music, dance, languages, and celebrations that shape belonging."
+              badge="Culture"
+              variant="wide"
+              objectPosition="center 35%"
+              className="mb-10"
             />
           </FadeIn>
 

@@ -6,8 +6,8 @@ import { GalleryFeatured } from "@/components/gallery/gallery-featured"
 import { GalleryGrid } from "@/components/gallery/gallery-grid"
 import { PageBanner } from "@/components/shared/page-banner"
 import {
-  CAMPUS_PHOTOS,
   GALLERY_ITEMS,
+  PAGE_HERO_PHOTOS,
   SCHOOL_TRIP_PE_GALLERY_ITEMS,
   TOP_PERFORMING_LEARNERS_GALLERY_ITEMS,
 } from "@/lib/student-photos"
@@ -35,12 +35,12 @@ export default function GalleryPage() {
 
           <FadeIn delay={0.04}>
             <PageBanner
-              src={CAMPUS_PHOTOS.building}
-              alt={`Campus buildings and courtyard at ${SCHOOL_INFO.shortName}, ${SCHOOL_INFO.suburb}`}
+              src={PAGE_HERO_PHOTOS.gallery}
+              alt={`Learners and educators at ${SCHOOL_INFO.shortName}, ${SCHOOL_INFO.suburb}`}
               headline="Campus, classrooms, and community"
               subline="Tap any photo below to view it larger."
               variant="compact"
-              objectPosition="center 45%"
+              objectPosition="center 30%"
               className="mb-8"
             />
           </FadeIn>

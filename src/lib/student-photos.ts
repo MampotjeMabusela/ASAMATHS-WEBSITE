@@ -1,27 +1,43 @@
-/** Public paths for on-site student photography (see /public/images/students). */
+/**
+ * Site-wide hero / header / footer photography (Nov 2026 refresh).
+ * See /public/images/heroes — used across homepage bands and page banners.
+ */
+export const HERO_PHOTOS = {
+  stairsGroup: "/images/heroes/hero-01-stairs-group.jpg",
+  brickWallGroup: "/images/heroes/hero-02-brick-wall-group.jpg",
+  classroomBlue: "/images/heroes/hero-03-classroom-blue.jpg",
+  classroomPosters: "/images/heroes/hero-04-classroom-posters.jpg",
+  tealWallGroup: "/images/heroes/hero-05-teal-wall-group.jpg",
+  teacherLearners: "/images/heroes/hero-06-teacher-learners.jpg",
+  sportsStairs: "/images/heroes/hero-07-sports-stairs.jpg",
+  classroomGreen: "/images/heroes/hero-08-classroom-green.jpg",
+  brickSportsGroup: "/images/heroes/hero-09-brick-sports-group.jpg",
+  foundationClassroom: "/images/heroes/hero-10-foundation-classroom.jpg",
+} as const
 
+/** Public paths for on-site student photography (hero set + legacy keys). */
 export const STUDENT_PHOTOS = {
-  hero: "/images/students/hero-primary.png",
-  classroom: "/images/students/classroom-energy.png",
-  reading: "/images/students/student-reading.png",
-  focus: "/images/students/student-focus.png",
-  smile: "/images/students/student-smile.png",
-  foundation: "/images/students/foundation-sepedi.png",
-  playground: "/images/students/playground.png",
-  sports: "/images/students/sports-field.png",
-  joy: "/images/students/students-joy.png",
-  scienceLesson: "/images/students/science-lesson.png",
-  studentReadingPortrait: "/images/students/student-reading-portrait.png",
-  mathWhiteboardStudent: "/images/students/math-whiteboard-student.png",
-  mathChalkboardLesson: "/images/students/math-chalkboard-lesson.png",
-  productiveCollaborations: "/images/students/productive-collaborations.png",
-  classroomCelebration: "/images/students/classroom-celebration.png",
-  /** Homepage Our Core Values — top learners awards group photo */
-  coreValuesAwardsGroup: "/images/gallery/top-performing-learners/tpl-01-group-awards-ceremony.jpg",
+  hero: HERO_PHOTOS.stairsGroup,
+  classroom: HERO_PHOTOS.classroomBlue,
+  reading: HERO_PHOTOS.foundationClassroom,
+  focus: HERO_PHOTOS.classroomPosters,
+  smile: HERO_PHOTOS.tealWallGroup,
+  foundation: HERO_PHOTOS.foundationClassroom,
+  playground: HERO_PHOTOS.stairsGroup,
+  sports: HERO_PHOTOS.sportsStairs,
+  joy: HERO_PHOTOS.brickSportsGroup,
+  scienceLesson: HERO_PHOTOS.classroomGreen,
+  studentReadingPortrait: HERO_PHOTOS.teacherLearners,
+  mathWhiteboardStudent: HERO_PHOTOS.classroomPosters,
+  mathChalkboardLesson: HERO_PHOTOS.classroomGreen,
+  productiveCollaborations: HERO_PHOTOS.classroomBlue,
+  classroomCelebration: HERO_PHOTOS.classroomPosters,
+  /** Homepage Our Core Values band */
+  coreValuesAwardsGroup: HERO_PHOTOS.teacherLearners,
 } as const
 
 /** Bump when any public site photo is reprocessed so browsers fetch fresh files. */
-export const SITE_PHOTOS_VERSION = "4k10"
+export const SITE_PHOTOS_VERSION = "hero10"
 
 export function photoSrc(path: string): string {
   const base = path.split("?")[0] ?? path
@@ -35,18 +51,34 @@ export function galleryPhotoSrc(path: string): string {
   return photoSrc(path)
 }
 
-/** Campus and page-specific photography (see /public/images/campus). */
+/** Campus and page-specific photography — page heroes use the 2026 hero set. */
 export const CAMPUS_PHOTOS = {
-  friends: "/images/campus/campus-friends.png",
-  courtyardWalk: "/images/campus/campus-courtyard-walk.png",
-  adminOffice: "/images/campus/admin-office.png",
-  building: "/images/campus/campus-building.png",
-  classroomGroup: "/images/campus/classroom-group.png",
+  friends: HERO_PHOTOS.tealWallGroup,
+  courtyardWalk: HERO_PHOTOS.brickSportsGroup,
+  adminOffice: HERO_PHOTOS.teacherLearners,
+  building: HERO_PHOTOS.stairsGroup,
+  classroomGroup: HERO_PHOTOS.classroomBlue,
   /** Subjects page — Curriculum banner */
-  curriculumPlayground: "/images/campus/curriculum-playground.png",
-  literacyNotebook: "/images/campus/literacy-notebook.png",
-  /** Fees page — major SA bank brands (payment context) */
+  curriculumPlayground: HERO_PHOTOS.sportsStairs,
+  literacyNotebook: HERO_PHOTOS.foundationClassroom,
+  /** Fees page — major SA bank brands (payment context; not a hero photo) */
   bankLogos: "/images/campus/fee-bank-logos.png",
+} as const
+
+/** Distinct hero image per top-level page (banners / headers). */
+export const PAGE_HERO_PHOTOS = {
+  home: HERO_PHOTOS.stairsGroup,
+  about: HERO_PHOTOS.brickWallGroup,
+  subjects: HERO_PHOTOS.classroomBlue,
+  sports: HERO_PHOTOS.sportsStairs,
+  culture: HERO_PHOTOS.tealWallGroup,
+  calendar: HERO_PHOTOS.classroomPosters,
+  gallery: HERO_PHOTOS.teacherLearners,
+  admissions: HERO_PHOTOS.foundationClassroom,
+  fees: HERO_PHOTOS.classroomGreen,
+  contact: HERO_PHOTOS.brickSportsGroup,
+  uniform: HERO_PHOTOS.stairsGroup,
+  codeOfConduct: HERO_PHOTOS.classroomPosters,
 } as const
 
 export type GalleryItem = {

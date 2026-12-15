@@ -11,7 +11,8 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { SCHOOL_INFO } from "@/lib/constants"
 import { TEMPORARY_VISIBILITY } from "@/lib/feature-flags"
-import { photoSrc } from "@/lib/student-photos"
+import { PageBanner } from "@/components/shared/page-banner"
+import { PAGE_HERO_PHOTOS, photoSrc } from "@/lib/student-photos"
 import { STUDENT_PHOTO_BLUR_DATA_URL } from "@/lib/student-photo-blur"
 import {
   SPORTS_INTRO,
@@ -38,6 +39,19 @@ export default function SportsPage() {
               title="Sports"
               subtitle={`Teamwork, fitness, and school spirit at ${SCHOOL_INFO.shortName}`}
               breadcrumbs={[{ label: "Sports" }]}
+            />
+          </FadeIn>
+
+          <FadeIn delay={0.04}>
+            <PageBanner
+              src={PAGE_HERO_PHOTOS.sports}
+              alt={`Learners in sports uniform at ${SCHOOL_INFO.shortName}`}
+              headline="Teamwork, fitness, and school spirit"
+              subline="Athletics, soccer, netball, and inter-house competitions."
+              badge="Sports"
+              variant="wide"
+              objectPosition="center 30%"
+              className="mb-10"
             />
           </FadeIn>
 

@@ -11,7 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { SCHOOL_INFO } from "@/lib/constants"
 import { PageBanner } from "@/components/shared/page-banner"
 import { STUDENT_PHOTO_BLUR_DATA_URL } from "@/lib/student-photo-blur"
-import { CAMPUS_PHOTOS, STUDENT_PHOTOS, photoSrc } from "@/lib/student-photos"
+import { CAMPUS_PHOTOS, PAGE_HERO_PHOTOS, STUDENT_PHOTOS, photoSrc } from "@/lib/student-photos"
 
 export const metadata: Metadata = {
   title: "Subjects",
@@ -192,13 +192,13 @@ export default function SubjectsPage() {
 
           <FadeIn delay={0.04}>
             <PageBanner
-              src={CAMPUS_PHOTOS.curriculumPlayground}
-              alt={`Learners in uniform playing together at ${SCHOOL_INFO.shortName}`}
+              src={PAGE_HERO_PHOTOS.subjects}
+              alt={`Learners in a classroom at ${SCHOOL_INFO.shortName}`}
               headline="Subjects from Grade R through Grade 9"
               subline="Structured learning across foundation, intermediate, and senior phases."
               badge="Curriculum"
               variant="wide"
-              objectPosition="center 40%"
+              objectPosition="center 35%"
               className="mb-12"
             />
           </FadeIn>
